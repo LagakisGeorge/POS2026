@@ -1,0 +1,6 @@
+﻿18/11/2016
+ΑΝΤΙ ΓΙΑ = ΤΟ ΕΚΑΝΑ ΛΙΚΕ
+ExecuteSQLQuery("SELECT TOP 1 * FROM EID WHERE KOD IN (SELECT KOD FROM BARCODES WHERE ERG like '%" + LTrim(Barcode.Text) + "%')", SQLDT3)
+
+
+
