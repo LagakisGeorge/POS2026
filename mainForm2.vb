@@ -35,6 +35,7 @@ Public Class mainForm2
     Const cfpa = 1
     Const cper = 2
     Const ctim = 3
+    Dim fTypTam As Integer = 2
 
 
     Private Sub B_7_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles B_7.Click
@@ -650,7 +651,9 @@ Public Class mainForm2
 
         eispr.Text = VB6.Format(GVAL(cash.Text) + GVAL(creditcard.Text) + GVAL(coupon.Text), "###0.00")
 
-
+        If GVAL(eispr.Text) = 0 Then ' ΤΑ ΕΔΩΣΕ ΙΣΟΠΟΣΑ
+            eispr.Text = Total.Text
+        End If
         If GVAL(eispr.Text) < GVAL(Total.Text) Then
 
             message.Text = "Υπόλοιπο : " + Str(GVAL(Total.Text) - GVAL(eispr.Text))
@@ -663,7 +666,7 @@ Public Class mainForm2
 
 
         message.Text = "Ρέστα :  " + resta.Text
-        close_receipt()
+        close_receipt("1", "ΜΕΤΡΗΤΑ")
 
 
 
@@ -671,14 +674,14 @@ Public Class mainForm2
 
 
     End Sub
-    Private Sub close_receipt()
+    Private Sub close_receipt(ByVal TRP As String, ByVal TextTrp As String)
 
         Dim S As String
         Dim K As Integer
 
-        Dim typTam As Integer
-        ' typTam = 1 ' fislink 
-        typTam = 2 ' rbs
+
+        ' fTypTam = 1 ' fislink 
+        'fTypTam = 2 ' rbs
 
 
 
@@ -689,10 +692,16 @@ Public Class mainForm2
         'FileOpen(1, "c:\fislink\a.txt", OpenMode.Output)
 
         If My.Computer.FileSystem.FileExists(F_mFile) Then
-            MsgBox("ΔΕΝ ΟΛΟΚΛΗΡΩΘΗΚΕ ΑΚΟΜΗ Η ΠΡΟΗΓΟΥΜΕΝΗ ΑΠΟΔΕΙΞΗ" + Chr(13) + " ΞΑΝΑΠΑΤΗΣΤΕ ΜΕΤΡΗΤΑ ΜΟΛΙΣ ΤΥΠΩΘΕΙ")
-            f_is_waiting = 1
-            Barcode.Focus()
-            Exit Sub
+            Dim ANS As Integer = MsgBox("ΔΕΝ ΟΛΟΚΛΗΡΩΘΗΚΕ ΑΚΟΜΗ Η ΠΡΟΗΓΟΥΜΕΝΗ ΑΠΟΔΕΙΞΗ" + Chr(13) + " ΞΑΝΑΠΑΤΗΣΤΕ ΜΕΤΡΗΤΑ ΜΟΛΙΣ ΤΥΠΩΘΕΙ/" + Chr(13) + " ΟΧΙ=ΑΚΥΡΩΝΩ ΠΡΟΗΓΟΥΜΕΝΗ", MsgBoxStyle.YesNo)
+            If ANS = vbYes Then
+                f_is_waiting = 1
+                Barcode.Focus()
+                Exit Sub
+            Else
+                Kill(F_mFile)
+
+            End If
+
         Else
             ' MsgBox("File not found.")
         End If
@@ -758,15 +767,17 @@ Public Class mainForm2
             'arx = arx + """mod"" -" & vbCrLf
             'End If
 
-            If typTam = 1 Then
+            If fTypTam = 1 Then
                 arx = arx + """plu"" " + mkod + " " + mono + "    " + mposo + "    " + mtimm + Space(7) + mFPA + " 3" & vbCrLf
 
                 If mekpt > 0 Then
                     arx = arx + """mod"" -" + Replace(Str(mekpt), ",", ".") & vbCrLf
                 End If
-            ElseIf typTam = 2 Then
+            ElseIf fTypTam = 2 Then 'RBS
                 arx = arx + "SL/" + Trim(mono) + "/" + Trim(mkod) + "/" + Trim(mposo) + "/" + Trim(mtimm) + "/" + mTmhma + "/" + mFPA + "" & vbCrLf
-
+                If mekpt > 0 Then
+                    arx = arx + "DE/" + Replace(Str(mekpt), ",", ".") & vbCrLf
+                End If
             End If
 
 
@@ -776,7 +787,11 @@ Public Class mainForm2
         Next
 
         If f_EkptApod > 0 Then
-            arx = arx + """dis"" " + VB6.Format(f_EkptApod, "0000.00") & vbCrLf 'sumaj
+            If fTypTam = 1 Then
+                arx = arx + """dis"" " + VB6.Format(f_EkptApod, "0000.00") & vbCrLf 'sumaj
+            ElseIf fTypTam = 2 Then 'RBS
+                arx = arx + "TE/" + VB6.Format(f_EkptApod, "0000.00") & vbCrLf 'sumaj
+            End If
             SUMAJ = SUMAJ - f_EkptApod
         End If
 
@@ -792,7 +807,7 @@ Public Class mainForm2
         Dim mpontoi As String = ""
         Dim sxol As String = ""
 
-        If typTam = 1 Then
+        If fTypTam = 1 Then
             If Val(f_bonus) > 100 Then
                 mpontoi = Replace(Str(Int(SUMAJ / SKALA_PONTOY)), ",", ".")
                 sxol = sxol + vbCrLf + """foo"" " + "  ΔΩΡΟΚΑΡΤΑ " + f_bonus + "   " + Space(7) + "       "
@@ -813,9 +828,9 @@ Public Class mainForm2
                 arx = arx + """to1"" " + " 1   " + VB6.Format(GVAL(cash.Text), "0000.00") & vbCrLf 'sumaj
             End If
 
-        ElseIf typTam = 2 Then  'rbs
+        ElseIf fTypTam = 2 Then  'rbs
 
-            arx = arx + "CR/" + "1/0/ΜΕΤΡΗΤΑ"   '+ VB6.Format(GVAL(cash.Text), "0000.00") & vbCrLf 'sumaj
+            arx = arx + "CR/" + TRP + "/0/" + TextTrp   '+ VB6.Format(GVAL(cash.Text), "0000.00") & vbCrLf 'sumaj
         End If
 
 
@@ -1424,7 +1439,7 @@ Public Class mainForm2
         resta.Text = VB6.Format(Math.Round(GVAL(eispr.Text) - GVAL(Total.Text), 2), "##0.00")
         'resta.Text = VB6.Format(GVAL(eispr.Text) - GVAL(Total.Text), "##0.00")
         message.Text = "Ρέστα :  " + resta.Text
-        close_receipt()
+        close_receipt("2", "ΚΑΡΤΑ")
 
     End Sub
 
@@ -1451,7 +1466,7 @@ Public Class mainForm2
 
         'resta.Text = VB6.Format(GVAL(eispr.Text) - GVAL(Total.Text), "##0.00")
         message.Text = "Ρέστα :  " + resta.Text
-        close_receipt()
+        close_receipt("3", "ΚΟΥΠΟΝΙ")
 
 
 
