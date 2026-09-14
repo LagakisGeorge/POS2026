@@ -28,6 +28,15 @@ Partial Class mainForm2
         Me.Line_down = New System.Windows.Forms.Button
         Me.Line_Up = New System.Windows.Forms.Button
         Me.DGr1 = New System.Windows.Forms.DataGridView
+        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.KOD = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.ONO = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.POSO = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.TIMM = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.AJIA = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.fpa = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.ekpt = New System.Windows.Forms.DataGridViewTextBoxColumn
+        Me.Tmhma = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.Panel2 = New System.Windows.Forms.Panel
         Me.B_Koma = New System.Windows.Forms.Button
         Me.B_Del = New System.Windows.Forms.Button
@@ -103,15 +112,6 @@ Partial Class mainForm2
         Me.Button40 = New System.Windows.Forms.Button
         Me.Button1 = New System.Windows.Forms.Button
         Me.Button2 = New System.Windows.Forms.Button
-        Me.ID = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.KOD = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.ONO = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.POSO = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.TIMM = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.AJIA = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.fpa = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.ekpt = New System.Windows.Forms.DataGridViewTextBoxColumn
-        Me.Tmhma = New System.Windows.Forms.DataGridViewTextBoxColumn
         Me.Panel1.SuspendLayout()
         CType(Me.DGr1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
@@ -133,7 +133,7 @@ Partial Class mainForm2
         Me.Panel1.Location = New System.Drawing.Point(277, 9)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(349, 242)
+        Me.Panel1.Size = New System.Drawing.Size(388, 242)
         Me.Panel1.TabIndex = 0
         '
         'Line_delete
@@ -181,8 +181,69 @@ Partial Class mainForm2
         Me.DGr1.ReadOnly = True
         Me.DGr1.RowHeadersVisible = False
         Me.DGr1.RowTemplate.Height = 24
-        Me.DGr1.Size = New System.Drawing.Size(334, 206)
+        Me.DGr1.Size = New System.Drawing.Size(380, 206)
         Me.DGr1.TabIndex = 0
+        '
+        'ID
+        '
+        Me.ID.HeaderText = "Αυξ"
+        Me.ID.Name = "ID"
+        Me.ID.ReadOnly = True
+        Me.ID.Width = 5
+        '
+        'KOD
+        '
+        Me.KOD.HeaderText = "Κωδικός"
+        Me.KOD.Name = "KOD"
+        Me.KOD.ReadOnly = True
+        Me.KOD.Width = 48
+        '
+        'ONO
+        '
+        Me.ONO.HeaderText = "Περιγραφή"
+        Me.ONO.Name = "ONO"
+        Me.ONO.ReadOnly = True
+        Me.ONO.Width = 170
+        '
+        'POSO
+        '
+        Me.POSO.HeaderText = "Ποσότητα"
+        Me.POSO.Name = "POSO"
+        Me.POSO.ReadOnly = True
+        Me.POSO.Width = 50
+        '
+        'TIMM
+        '
+        Me.TIMM.HeaderText = "Τιμή"
+        Me.TIMM.Name = "TIMM"
+        Me.TIMM.ReadOnly = True
+        Me.TIMM.Width = 60
+        '
+        'AJIA
+        '
+        Me.AJIA.HeaderText = "Αξία"
+        Me.AJIA.Name = "AJIA"
+        Me.AJIA.ReadOnly = True
+        Me.AJIA.Width = 70
+        '
+        'fpa
+        '
+        Me.fpa.HeaderText = "Κατ.ΦΠΑ"
+        Me.fpa.Name = "fpa"
+        Me.fpa.ReadOnly = True
+        Me.fpa.Width = 5
+        '
+        'ekpt
+        '
+        Me.ekpt.HeaderText = "Εκπτωση"
+        Me.ekpt.Name = "ekpt"
+        Me.ekpt.ReadOnly = True
+        '
+        'Tmhma
+        '
+        Me.Tmhma.HeaderText = "Τμήμα"
+        Me.Tmhma.Name = "Tmhma"
+        Me.Tmhma.ReadOnly = True
         '
         'Panel2
         '
@@ -369,7 +430,7 @@ Partial Class mainForm2
         Me.Panel3.Location = New System.Drawing.Point(277, 256)
         Me.Panel3.Margin = New System.Windows.Forms.Padding(2)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(348, 229)
+        Me.Panel3.Size = New System.Drawing.Size(388, 229)
         Me.Panel3.TabIndex = 2
         '
         'Label6
@@ -559,7 +620,7 @@ Partial Class mainForm2
         Me.Panel4.Controls.Add(Me.PanelTMHMATA)
         Me.Panel4.Controls.Add(Me.Button18)
         Me.Panel4.Controls.Add(Me.Button17)
-        Me.Panel4.Location = New System.Drawing.Point(632, 9)
+        Me.Panel4.Location = New System.Drawing.Point(669, 9)
         Me.Panel4.Margin = New System.Windows.Forms.Padding(2)
         Me.Panel4.Name = "Panel4"
         Me.Panel4.Size = New System.Drawing.Size(212, 452)
@@ -1059,7 +1120,7 @@ Partial Class mainForm2
         '
         'Button2
         '
-        Me.Button2.Location = New System.Drawing.Point(641, 466)
+        Me.Button2.Location = New System.Drawing.Point(678, 466)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(202, 19)
         Me.Button2.TabIndex = 8
@@ -1067,72 +1128,11 @@ Partial Class mainForm2
         Me.Button2.UseVisualStyleBackColor = True
         Me.Button2.Visible = False
         '
-        'ID
-        '
-        Me.ID.HeaderText = "Αυξ"
-        Me.ID.Name = "ID"
-        Me.ID.ReadOnly = True
-        Me.ID.Width = 5
-        '
-        'KOD
-        '
-        Me.KOD.HeaderText = "Κωδικός"
-        Me.KOD.Name = "KOD"
-        Me.KOD.ReadOnly = True
-        Me.KOD.Width = 48
-        '
-        'ONO
-        '
-        Me.ONO.HeaderText = "Περιγραφή"
-        Me.ONO.Name = "ONO"
-        Me.ONO.ReadOnly = True
-        Me.ONO.Width = 170
-        '
-        'POSO
-        '
-        Me.POSO.HeaderText = "Ποσότητα"
-        Me.POSO.Name = "POSO"
-        Me.POSO.ReadOnly = True
-        Me.POSO.Width = 50
-        '
-        'TIMM
-        '
-        Me.TIMM.HeaderText = "Τιμή"
-        Me.TIMM.Name = "TIMM"
-        Me.TIMM.ReadOnly = True
-        Me.TIMM.Width = 60
-        '
-        'AJIA
-        '
-        Me.AJIA.HeaderText = "Αξία"
-        Me.AJIA.Name = "AJIA"
-        Me.AJIA.ReadOnly = True
-        Me.AJIA.Width = 70
-        '
-        'fpa
-        '
-        Me.fpa.HeaderText = "Κατ.ΦΠΑ"
-        Me.fpa.Name = "fpa"
-        Me.fpa.ReadOnly = True
-        Me.fpa.Width = 5
-        '
-        'ekpt
-        '
-        Me.ekpt.HeaderText = "Εκπτωση"
-        Me.ekpt.Name = "ekpt"
-        Me.ekpt.ReadOnly = True
-        '
-        'Tmhma
-        '
-        Me.Tmhma.HeaderText = "Τμήμα"
-        Me.Tmhma.Name = "Tmhma"
-        Me.Tmhma.ReadOnly = True
-        '
         'mainForm2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(956, 582)
+        Me.ClientSize = New System.Drawing.Size(1109, 585)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.Panel7)

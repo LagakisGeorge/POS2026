@@ -20,7 +20,7 @@ Public Class mainForm2
 
     Dim f_EkptApod As Single
 
-    Dim F_mFile As String = "c:\FISLINK\TESTFL.1"
+    Dim F_mFile As String = "c:\CAPTURE\TESTFL.1"
     Dim F_FILE_EFEDR As String = "C:\FISLINK\EFEDR.TXT"
 
     Dim SKALA_PONTOY As Integer
@@ -340,7 +340,7 @@ Public Class mainForm2
 
 
     Private Sub Form2_DoubleClick(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.DoubleClick
-        Form1.Show()
+        ' Form1.Show()
 
     End Sub
     'Dim mBut() As Button
@@ -369,10 +369,10 @@ Public Class mainForm2
         ' gConnect = "Server=" + Split(line, ";")(0) + ";Database=" + Split(line, ";")(1) + ";uid=" + Split(line, ";")(2) + ";pwd=" + Split(line, ";")(3) + ";"
 
 
-        IsConnected("UPDATE TMHMATA SET FPA=2 WHERE FPA>5", True)
+        IsConnected("UPDATE TMHMATA SET FPA=1 WHERE FPA>5", True)
         IsConnected("UPDATE TMHMATA SET N2=1 WHERE N2 IS NULL", True)
-
-
+        IsConnected("UPDATE TMHMATA SET FPA=1 WHERE FPA IS NULL", True)
+        IsConnected("UPDATE TMHMATA SET N2=1 WHERE N2 >8 OR N2=0", True)
         IsConnected("SELECT * FROM TMHMATA'", False)
         'myDR.Read()
         'gID_NUM = myDR("ID_NUM")
