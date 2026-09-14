@@ -258,7 +258,7 @@ Public Class mainForm2
 
 
         Else
-            AJ = pos * Val(tim)
+            AJ = Math.Round(pos * Val(tim), 2)
         End If
 
 
@@ -399,11 +399,15 @@ Public Class mainForm2
         ' Dim obj As New Form5
         If My.Computer.FileSystem.FileExists("C:\MERCVB\POSDION.TXT") Then
 
-            fobj.Text = "YUPPIE"
+            fobj.Text = "---"
         End If
 
         ' fobj.BackgroundImage = Nothing  ' "yuppie 4.png"  '
-        fobj.Show()
+
+
+
+        'ΕΞΩ ΟΘΟΝΗ
+        'fobj.Show()
 
 
 
@@ -1095,6 +1099,10 @@ Public Class mainForm2
 
     End Sub
 
+    Private Sub Barcode_GotFocus(ByVal sender As Object, ByVal e As System.EventArgs) Handles Barcode.GotFocus
+        Barcode.BackColor = Color.Yellow
+    End Sub
+
     Private Sub Barcode_KeyUp(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles Barcode.KeyUp
 
         If e.KeyCode = 13 Then
@@ -1144,8 +1152,46 @@ Public Class mainForm2
 
         End If
 
+        
 
+        Dim fpa As Integer
+        Dim lti5 As String
 
+        Dim mkod, Tmhma As String
+
+        If Barcode.Text.Substring(0, 2) = "21" Then
+            ' Dim SQLDT4 As New DataTable
+            ExecuteSQLQuery("SELECT TOP 1 * FROM EID WHERE KOD ='" + LTrim(Barcode.Text.Substring(0, 7)) + "'", SQLDT3)   'IN (SELECT KOD FROM BARCODES WHERE ERG like '%" + LTrim(Barcode.Text) + "%')", SQLDT3)
+            If SQLDT3.Rows.Count = 0 Then
+                message.Text = Barcode.Text + "; ΔΕΝ ΒΡΕΘΗΚΕ"
+                display.Text = ""
+                Barcode.Text = ""
+                EPISTROFI.BackColor = Color.Cyan
+                Barcode.Focus()
+                Exit Sub
+            End If
+            If IsDBNull(SQLDT3.Rows(0)("FPA")) Then
+                fpa = 2
+            Else
+                If SQLDT3.Rows(0)("FPA") > 5 Then
+                    fpa = 2
+                Else
+                    fpa = SQLDT3.Rows(0)("FPA")
+                End If
+            End If
+            pos = Val(Barcode.Text.Substring(7, 5)) / 1000
+
+            mkod = SQLDT3.Rows(0)("KOD").ToString()
+            lti5 = SQLDT3.Rows(0)("LTI5").ToString()
+            Tmhma = SQLDT3.Rows(0)("NUM1").ToString()
+            add_row(SQLDT3.Rows(0)("ONO").ToString(), pos, lti5, fpa, mkod, Tmhma)
+            display.Text = ""
+            Barcode.Text = ""
+            Barcode.Focus()
+
+            Exit Sub
+
+        End If
 
 
 
@@ -1191,8 +1237,6 @@ Public Class mainForm2
 
 
 
-        Dim fpa As Integer
-        Dim lti5 As String
 
 
         If IsDBNull(SQLDT3.Rows(0)("FPA")) Then
@@ -1206,7 +1250,7 @@ Public Class mainForm2
 
 
         End If
-        Dim mkod, Tmhma As String
+
 
         mkod = SQLDT3.Rows(0)("KOD").ToString()
         lti5 = SQLDT3.Rows(0)("LTI5").ToString()
@@ -1366,6 +1410,10 @@ Public Class mainForm2
 
     Private Sub Barcode_Layout(ByVal sender As Object, ByVal e As System.Windows.Forms.LayoutEventArgs) Handles Barcode.Layout
 
+    End Sub
+
+    Private Sub Barcode_LostFocus(ByVal sender As Object, ByVal e As System.EventArgs) Handles Barcode.LostFocus
+        Barcode.BackColor = Color.White
     End Sub
 
     Private Sub Barcode_TextChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Barcode.TextChanged
