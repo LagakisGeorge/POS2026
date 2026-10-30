@@ -846,31 +846,35 @@ Public Class mainForm2
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         Dim HIST As String = "C:\MERCVB\" + VB6.Format(f_aritmisi, "000000") + ".TXT"
 
-        '        foundFile = foundFile & vbCrLf
-        My.Computer.FileSystem.WriteAllText _
-       (HIST, arx, False, Encoding.Default)
+        ' Δημιουργία κωδικοποίησης UTF-8 ρητά ΧΩΡΙΣ BOM
+        Dim utf8NoBOM As New System.Text.UTF8Encoding(False)
+
+        ' Χρήση της νέας κωδικοποίησης στην εντολή σας
+        My.Computer.FileSystem.WriteAllText(HIST, arx, False, utf8NoBOM)
+
+
+
+
+
+
+
+
+
+
+
+
+
+        ' '        foundFile = foundFile & vbCrLf
+        ' My.Computer.FileSystem.WriteAllText _
+        '(HIST, arx, False, Encoding.UTF8)
 
 
 
         'ΕΦΕΔΡΙΚΗ ΑΠΟΘΗΚΕΥΣΗ ΣΕ ΠΕΡΙΠΤΩΣΗ ΠΟΥ ΔΕΝ ΤΥΠΩΘΕΙ Η ΑΠΟΔΕΙΞΗ ΓΙΑ ΚΑΠΟΙΟ ΛΟΓΟ
         My.Computer.FileSystem.WriteAllText _
-       (F_FILE_EFEDR, arx, False, Encoding.Default)
+       (F_FILE_EFEDR, arx, False, utf8NoBOM)
 
         FileCopy(F_FILE_EFEDR, F_mFile)
 
